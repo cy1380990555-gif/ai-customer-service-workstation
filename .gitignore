@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Test coverage
+coverage/
+
+# AI temp
+.trae/
+shots/
+.env.local.new
+.env.local.tmp
+env-config-content.txt
+screenshot-light.js
+screenshot-spacing-v2.js
+test_api.py
+test_api_report.py
+update-env.ps1
+update-workbench.ps1
+update_route.js

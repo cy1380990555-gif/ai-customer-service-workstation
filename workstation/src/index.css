@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Ant Design 5.x Light Theme === */
+
+  /* Backgrounds */
+  --color-bg-base: #F5F5F5;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-surface-alt: #FAFAFA;
+  --color-bg-hover: #F5F5F5;
+  --color-bg-active: #F0F0F0;
+
+  /* Primary — Ant Blue */
+  --color-primary: #1677FF;
+  --color-primary-hover: #0958D9;
+  --color-primary-light: #E6F4FF;
+  --color-primary-border: #91CAFF;
+  --color-primary-text: #0958D9;
+
+  /* Text — Ant Design 3 levels */
+  --color-text-primary: rgba(0, 0, 0, 0.88);
+  --color-text-secondary: rgba(0, 0, 0, 0.65);
+  --color-text-tertiary: rgba(0, 0, 0, 0.45);
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border: #F0F0F0;
+  --color-border-light: #F5F5F5;
+  --color-border-focus: #1677FF;
+
+  /* Status — Ant Design */
+  --color-success: #52C41A;
+  --color-success-light: #F6FFED;
+  --color-warning: #FAAD14;
+  --color-warning-light: #FFFBE6;
+  --color-error: #FF4D4F;
+  --color-error-light: #FFF2F0;
+
+  /* Accent */
+  --color-accent: #722ED1;
+  --color-accent-light: #F9F0FF;
+
+  /* Chat Bubbles */
+  --color-user-bubble: #1677FF;
+  --color-user-bubble-text: #FFFFFF;
+  --color-agent-bubble: #FFFFFF;
+  --color-agent-bubble-border: #F0F0F0;
+
+  /* Sidebar */
+  --color-sidebar-bg: #FFFFFF;
+  --color-sidebar-hover: #F5F5F5;
+  --color-sidebar-active: #E6F4FF;
+  --color-sidebar-active-text: #1677FF;
+  --color-sidebar-border: #F0F0F0;
+
+  /* Fonts — Ant Design system font stack */
+  --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.5714;
+}
+
+/* Custom Scrollbar — Ant style */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.15); border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.25); }
+
+/* Glass Card — Ant Card style */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid #F0F0F0;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  transition: all 200ms ease;
+}
+.glass-card:hover {
+  box-shadow: 0 1px 2px -2px rgba(0, 0, 0, 0.16), 0 3px 6px 0 rgba(0, 0, 0, 0.12), 0 5px 12px 4px rgba(0, 0, 0, 0.09);
+  border-color: #1677FF;
+}
+
+/* AI Pulse */
+.ai-pulse {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.2); }
+  50% { box-shadow: 0 0 0 10px rgba(22, 119, 255, 0); }
+}
+
+/* Animations */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.2; transform: scale(0.8); }
+  30% { opacity: 1; transform: scale(1); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-slide-up { animation: slide-up 200ms ease-out; }
+.animate-scale-in { animation: scale-in 200ms ease-out; }
+.animate-fade-in { animation: fade-in 250ms ease-out; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(22, 119, 255, 0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.animate-pulse-soft { animation: pulse-soft 2s infinite ease-in-out; }
+
+.stagger-children > * { opacity: 0; animation: slide-up 300ms ease-out forwards; }
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex; align-items: center; gap: 5px; padding: 12px 0;
+}
+.typing-indicator span {
+  width: 6px; height: 6px; border-radius: 50%; background: #1677FF;
+  display: inline-block;
+}
+.typing-indicator span:nth-child(1) { animation: typing-dot 1.4s infinite 0ms; }
+.typing-indicator span:nth-child(2) { animation: typing-dot 1.4s infinite 200ms; }
+.typing-indicator span:nth-child(3) { animation: typing-dot 1.4s infinite 400ms; }
+
+::selection { background: rgba(22, 119, 255, 0.15); }
