@@ -352,66 +352,6 @@ function App() {
 
   // ===== 卡片操作 =====
 
-  const handleCardAction = useCallback((card: Card, action: string) => {
-    // 内容类型选择
-    if (card.type === 'content_category' && action === 'select') {
-      const categoryData = card.data as { category: ContentCategory }
-      const category = categoryData.category
-      setSelectedCategory(category)
-      setContentStep('direction')
-
-      addMessage({
-        id: Date.now().toString(), role: 'user',
-        content: `选择${category === 'text' ? '文本' : category === 'image' ? '图片' : '视频'}内容`,
-        timestamp: now(),
-      })
-
-      // 模拟选择后进入方向选择步骤
-      setTimeout(() => {
-        // 触发 direction 步骤的处理逻辑
-        const categoryLabels: Record<ContentCategory, string> = {
-          text: '文本内容',
-          image: '图片内容',
-          video: '视频内容',
-        }
-        addMessage({
-          id: (Date.now() + 1).toString(), role: 'agent',
-          content: `好的，围绕${categoryLabels[category]}内容来规划。根据X7的智驾功能和当前社媒热点，给你 3 个内容方向：`,
-          timestamp: now(),
-          cards: directions.map((dir) => ({ type: 'direction' as const, data: dir as unknown as Record<string, unknown> })),
-        })
-
-        addMessage({
-          id: (Date.now() + 2).toString(), role: 'agent',
-          content: '选哪个方向？或者你想组合也行，比如 A+B 做一套。',
-          timestamp: now(),
-        })
-      }, 300)
-      return
-    }
-
-    // 方向选择
-    if (card.type === 'direction' && action === 'select') {
-      const dirData = card.data as { id: string }
-      const dir = directions.find((d) => d.id === dirData.id)
-      if (dir) handleDirectionSelect(dir)
-    }
-    // 大纲确认
-    if (card.type === 'outline' && action === 'confirm_outline') {
-      handleSend('确认大纲，开始生成')
-    }
-    if (card.type === 'outline' && action === 'adjust_outline') {
-      handleSend('调整大纲')
-    }
-    // 内容预览确认并分发
-    if ((card.type === 'video_preview' || card.type === 'image_preview') && action === 'confirm_preview') {
-      handleSend('确认并分发')
-    }
-    // 分发操作
-    if (card.type === 'distribution' && action === 'schedule') handleSchedulePublish()
-    if (card.type === 'distribution' && action === 'publish_now') handlePublishNow()
-  }, [handleDirectionSelect, handleSchedulePublish, handlePublishNow, handleSend])
-
   // ===== 主发送逻辑 =====
 
   const handleSend = useCallback(async (text: string) => {
@@ -616,6 +556,68 @@ function App() {
       addMessage({ id: Date.now().toString(), role: 'agent', content: '好的，今天的销售跟进告一段落。有新线索或预警我会及时通知你。', timestamp: now() })
     }
   }, [handleSend, handleSalesFlow, addMessage])
+
+  // ===== 卡片操作 =====
+
+  const handleCardAction = useCallback((card: Card, action: string) => {
+    // 内容类型选择
+    if (card.type === 'content_category' && action === 'select') {
+      const categoryData = card.data as { category: ContentCategory }
+      const category = categoryData.category
+      setSelectedCategory(category)
+      setContentStep('direction')
+
+      addMessage({
+        id: Date.now().toString(), role: 'user',
+        content: `选择${category === 'text' ? '文本' : category === 'image' ? '图片' : '视频'}内容`,
+        timestamp: now(),
+      })
+
+      // 模拟选择后进入方向选择步骤
+      setTimeout(() => {
+        // 触发 direction 步骤的处理逻辑
+        const categoryLabels: Record<ContentCategory, string> = {
+          text: '文本内容',
+          image: '图片内容',
+          video: '视频内容',
+        }
+        addMessage({
+          id: (Date.now() + 1).toString(), role: 'agent',
+          content: `好的，围绕${categoryLabels[category]}内容来规划。根据X7的智驾功能和当前社媒热点，给你 3 个内容方向：`,
+          timestamp: now(),
+          cards: directions.map((dir) => ({ type: 'direction' as const, data: dir as unknown as Record<string, unknown> })),
+        })
+
+        addMessage({
+          id: (Date.now() + 2).toString(), role: 'agent',
+          content: '选哪个方向？或者你想组合也行，比如 A+B 做一套。',
+          timestamp: now(),
+        })
+      }, 300)
+      return
+    }
+
+    // 方向选择
+    if (card.type === 'direction' && action === 'select') {
+      const dirData = card.data as { id: string }
+      const dir = directions.find((d) => d.id === dirData.id)
+      if (dir) handleDirectionSelect(dir)
+    }
+    // 大纲确认
+    if (card.type === 'outline' && action === 'confirm_outline') {
+      handleSend('确认大纲，开始生成')
+    }
+    if (card.type === 'outline' && action === 'adjust_outline') {
+      handleSend('调整大纲')
+    }
+    // 内容预览确认并分发
+    if ((card.type === 'video_preview' || card.type === 'image_preview') && action === 'confirm_preview') {
+      handleSend('确认并分发')
+    }
+    // 分发操作
+    if (card.type === 'distribution' && action === 'schedule') handleSchedulePublish()
+    if (card.type === 'distribution' && action === 'publish_now') handlePublishNow()
+  }, [handleDirectionSelect, handleSchedulePublish, handlePublishNow, handleSend])
 
   // ===== ContextPanel 回调 =====
 
